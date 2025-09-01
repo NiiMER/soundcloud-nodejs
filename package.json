@@ -1,0 +1,35 @@
+{
+  "name": "soundcloud-monorepo",
+  "version": "1.0.0",
+  "description": "Mono-repo for SoundCloud integration with Svelte frontend and Node.js backend using DDD principles",
+  "private": true,
+  "workspaces": [
+    "app",
+    "node-api"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:app\"",
+    "dev:app": "npm run dev --workspace=app",
+    "dev:api": "npm run dev --workspace=node-api",
+    "build": "npm run build --workspaces",
+    "build:app": "npm run build --workspace=app",
+    "build:api": "npm run build --workspace=node-api",
+    "start": "npm run start --workspace=node-api",
+    "test": "npm run test --workspaces",
+    "test:app": "npm run test --workspace=app",
+    "test:api": "npm run test --workspace=node-api",
+    "test:coverage": "npm run test:coverage --workspace=node-api",
+    "lint": "npm run lint --workspaces",
+    "lint:fix": "npm run lint:fix --workspaces",
+    "clean": "npm run clean --workspaces",
+    "install:all": "npm install && npm run install:workspaces",
+    "install:workspaces": "npm install --workspace=app && npm install --workspace=node-api"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
